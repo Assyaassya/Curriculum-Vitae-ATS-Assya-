@@ -5,6 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CV - Assya Nurhasanah</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      @media print {
+        /* Sembunyikan toolbar & petunjuk saat print/PDF */
+        .toolbar,
+        .toolbar-hint {
+          display: none !important;
+        }
+
+        html,
+        body {
+          background: #ffffff !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 100% !important;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        .page {
+          width: 100% !important;
+          max-width: none !important;
+          min-height: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border: none !important;
+        }
+
+        /* Supaya bagian besar tidak lompat satu blok penuh ke halaman baru */
+        .cv-section,
+        .skills-container,
+        .skills-grid {
+          break-inside: auto !important;
+          page-break-inside: auto !important;
+        }
+
+        /* Tapi setiap item/baris tetap utuh dan tidak terpotong di tengah */
+        .entry,
+        .cv-header,
+        li {
+          break-inside: avoid !important;
+          page-break-inside: avoid !important;
+        }
+
+        /* Judul bagian tidak boleh tertinggal sendirian di bawah halaman */
+        h2,
+        h3,
+        .skills-heading {
+          break-after: avoid !important;
+          page-break-after: avoid !important;
+        }
+
+        /* Rapatkan sedikit jarak vertikal agar pas & proporsional di A4 */
+        .cv-section {
+          margin-top: 10px !important;
+        }
+
+        .entry {
+          margin-bottom: 6px !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- TOOLBAR PREVIEW (Otomatis hilang saat disimpan ke PDF / dicetak) -->
@@ -34,9 +101,14 @@
           <input type="checkbox" id="toggle-photo" checked />
           Tampilkan Foto
         </label>
-        <button type="button" class="print-btn" onclick="window.print()">
-          Simpan PDF / Cetak
-        </button>
+<a
+          href="CV-Assya-Nurhasanah.pdf"
+          download="CV-Assya-Nurhasanah.pdf"
+          class="print-btn"
+          style="text-decoration: none; display: inline-flex; align-items: center;"
+        >
+          Download PDF
+        </a>
       </div>
     </div>
 
