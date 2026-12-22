@@ -1,0 +1,475 @@
+/* =========================================================
+   VARIASI WARNA (KONTRAS TINGGI & AMAN UNTUK ATS)
+   Untuk mengganti warna default secara permanen, ubah
+   atribut data-theme="..." di baris 2 index.html:
+   navy | emerald | burgundy | slate-gold | classic
+   ========================================================= */
+
+:root,
+[data-theme="navy"] {
+  --accent: #163a5f;
+  --accent-soft: #275786;
+  --accent-bg: #eef4fa;
+  --accent-border: #c5d7e9;
+  --bar-gradient: linear-gradient(90deg, #163a5f 0%, #2b679e 100%);
+  --ink: #1b222c;
+  --muted: #4b5663;
+}
+
+[data-theme="emerald"] {
+  --accent: #114b46;
+  --accent-soft: #1d6f67;
+  --accent-bg: #ebf4f3;
+  --accent-border: #bdd6d3;
+  --bar-gradient: linear-gradient(90deg, #114b46 0%, #217b72 100%);
+  --ink: #1b2423;
+  --muted: #4b5957;
+}
+
+[data-theme="burgundy"] {
+  --accent: #611c26;
+  --accent-soft: #87323f;
+  --accent-bg: #f8eff0;
+  --accent-border: #e1c4c8;
+  --bar-gradient: linear-gradient(90deg, #611c26 0%, #8f3542 100%);
+  --ink: #241b1d;
+  --muted: #594b4e;
+}
+
+[data-theme="slate-gold"] {
+  --accent: #1f2933;
+  --accent-soft: #855e18;
+  --accent-bg: #f8f3e8;
+  --accent-border: #dfd0ad;
+  --bar-gradient: linear-gradient(90deg, #1f2933 0%, #855e18 100%);
+  --ink: #1e242a;
+  --muted: #505860;
+}
+
+[data-theme="classic"] {
+  --accent: #161616;
+  --accent-soft: #3d3d3d;
+  --accent-bg: #f2f2f2;
+  --accent-border: #d0d0d0;
+  --bar-gradient: linear-gradient(90deg, #161616 0%, #444444 100%);
+  --ink: #1a1a1a;
+  --muted: #4a4a4a;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Calibri", "Segoe UI", "Arial", sans-serif;
+  background-color: #eaedf0;
+  color: var(--ink);
+  font-size: 9pt;
+  line-height: 1.33;
+  padding: 20px 14px 36px;
+}
+
+/* TOOLBAR PREVIEW (HILANG SAAT DI-PDF) */
+.toolbar {
+  max-width: 210mm;
+  margin: 0 auto 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: #ffffff;
+  padding: 9px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.toolbar-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #333333;
+  margin-right: 2px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #f6f7f9;
+  color: #222222;
+  border: 1px solid #d4d8dd;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.theme-btn:hover {
+  background-color: #eceff2;
+}
+
+.theme-btn.active {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--accent);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.photo-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #333333;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.print-btn {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  opacity: 0.92;
+}
+
+.toolbar-hint {
+  max-width: 210mm;
+  margin: 0 auto 12px;
+  font-size: 11.5px;
+  color: #4f5964;
+  text-align: center;
+}
+
+/* KERTAS A4 */
+.page {
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 0 15mm 13mm;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+/* GARIS AKSEN ATAS */
+.top-accent {
+  height: 5px;
+  margin: 0 -15mm 10mm;
+  background: var(--bar-gradient);
+}
+
+.page2-accent {
+  display: none;
+}
+
+/* HEADER */
+.cv-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--accent-border);
+}
+
+.cv-header.no-photo .photo-box {
+  display: none;
+}
+
+.photo-box {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 115px;
+  padding: 2.5px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--accent-border);
+  border-radius: 3px;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 1px;
+}
+
+.photo-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 7.4pt;
+  line-height: 1.3;
+  color: var(--muted);
+  background-color: var(--accent-bg);
+  padding: 4px;
+}
+
+.header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-info h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.role {
+  font-size: 9.4pt;
+  font-weight: 600;
+  color: var(--accent-soft);
+  margin-bottom: 4px;
+}
+
+/* BLOK KONTAK BOLD + IKON SVG (AMAN UNTUK ATS) */
+.contact-block {
+  margin: 4px 0 6px;
+  padding: 5px 9px;
+  background-color: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  line-height: 1.4;
+}
+
+.contact-row + .contact-row {
+  margin-top: 2px;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.contact-item a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.contact-icon {
+  width: 9.5px;
+  height: 9.5px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-sep {
+  font-size: 8pt;
+  color: var(--accent-border);
+  font-weight: 400;
+  padding: 0 1px;
+}
+
+/* RATA KANAN-KIRI PADA RINGKASAN DIRI */
+.summary {
+  margin-top: 4px;
+  font-size: 8.75pt;
+  color: var(--ink);
+  line-height: 1.34;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* SECTION — JARAK DIPERLEBAR & SEMUA GARIS MENU JADI BOLD (2px) */
+.cv-section {
+  margin-top: 16px;
+}
+
+.cv-section h2 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+
+/* ENTRY */
+.entry {
+  margin-bottom: 5.5px;
+  break-inside: avoid;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.entry-title {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 9pt;
+}
+
+.entry-date {
+  font-weight: 700;
+  color: var(--accent-soft);
+  font-size: 8.4pt;
+  white-space: nowrap;
+}
+
+.entry-tag {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--accent);
+  background-color: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 3px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.entry-sub {
+  font-size: 8.5pt;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* LIST */
+ul {
+  padding-left: 15px;
+  margin-top: 1.5px;
+}
+
+li {
+  margin-bottom: 1.5px;
+  color: var(--ink);
+  font-size: 8.75pt;
+  line-height: 1.33;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* =========================================================
+   KEAHLIAN (2x2 GRID — GARIS BOLD 2px & JARAK RAPI)
+   ========================================================= */
+.skills-container,
+.skills-section {
+  margin-top: 16px;
+  break-inside: avoid;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 10px;
+}
+
+.skills-bottom {
+  margin-bottom: 0;
+}
+
+.skills-heading {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 2px;
+  margin: 0 0 5px 0;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.skills-col ul,
+.skills-language ul {
+  margin: 0;
+  padding-left: 15px;
+}
+
+.skills-col li,
+.skills-language li {
+  margin-bottom: 2px;
+  font-size: 8.65pt;
+  line-height: 1.33;
+  color: var(--ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* PRINT / PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background-color: #ffffff;
+    padding: 0;
+  }
+
+  .toolbar,
+  .toolbar-hint {
+    display: none !important;
+  }
+
+  .page {
+    box-shadow: none;
+    margin: 0;
+    max-width: 100%;
+    min-height: auto;
+    padding: 0 15mm 12mm;
+  }
+}
